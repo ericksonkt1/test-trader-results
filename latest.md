@@ -1,4 +1,4 @@
-# Strategist report — 2026-12-15
+# Strategist report — 2026-12-16
 
 - Data: Yahoo Finance via yfinance (adjusted daily bars), 2018-01-02 → 2026-12-14, 989 tickers with usable history, earnings dates for 989
 - Insider data (SEC Form 4 data sets): {"quarters": 35, "missing": ["2026q4_form345.zip"], "tickers": 827, "last_filing": "2026-09-30"}
