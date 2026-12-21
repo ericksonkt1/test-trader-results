@@ -1,8 +1,8 @@
-# Strategist report — 2026-12-18
+# Strategist report — 2026-12-21
 
-- Data: Yahoo Finance via yfinance (adjusted daily bars), 2018-01-02 → 2026-12-17, 990 tickers with usable history, earnings dates for 990
+- Data: Yahoo Finance via yfinance (adjusted daily bars), 2018-01-02 → 2026-12-18, 990 tickers with usable history, earnings dates for 990
 - Insider data (SEC Form 4 data sets): {"quarters": 35, "missing": ["2026q4_form345.zip"], "tickers": 828, "last_filing": "2026-09-30"}
-- In-sample: 2018-12-31 → 2024-04-09 · Out-of-sample: 2024-04-10 → 2026-12-17
+- In-sample: 2018-12-31 → 2024-04-09 · Out-of-sample: 2024-04-10 → 2026-12-18
 - Variants tested tonight (counted for deflated Sharpe): 22
 - Costs: 15 bps slippage per side, $0 commission · Capital $10,000 · risk 1.0%/trade
 - Pass bar: score ≥ 18/25, ≥ 30 OOS trades, positive OOS expectancy, positive under stress
@@ -11,11 +11,11 @@
 
 | # | Strategy | Score | OOS Sharpe | DSR | OOS trades | Avg R | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | insider_cluster | 14/25 | 0.36 | 0.48 | 135 | +0.05 | FAIL |
-| 2 | pullback_regime | 10/25 | -0.38 | 0.09 | 750 | -0.02 | FAIL |
-| 3 | pullback_reversion | 10/25 | -0.38 | 0.09 | 867 | -0.02 | FAIL |
-| 4 | volume_breakout | 9/25 | -0.58 | 0.05 | 517 | -0.06 | FAIL |
-| 5 | earnings_drift | 9/25 | -1.05 | 0.01 | 285 | -0.13 | FAIL |
+| 1 | insider_cluster | 14/25 | 0.36 | 0.46 | 135 | +0.05 | FAIL |
+| 2 | pullback_regime | 10/25 | -0.35 | 0.09 | 749 | -0.02 | FAIL |
+| 3 | pullback_reversion | 10/25 | -0.39 | 0.08 | 867 | -0.02 | FAIL |
+| 4 | volume_breakout | 9/25 | -0.67 | 0.03 | 522 | -0.07 | FAIL |
+| 5 | earnings_drift | 9/25 | -1.03 | 0.01 | 285 | -0.13 | FAIL |
 
 ## insider_cluster — FAIL (14/25)
 
@@ -40,7 +40,7 @@
 
 **Walk-forward:** 11 windows, Sharpe 0.04, return +0.4%, 36% of windows profitable.
 **Monte Carlo (1,000 resamples of OOS trades):** median drawdown -5.9%, 95th-percentile -11.4%, worst -16.3%.
-**Deflated Sharpe:** 0.48 probability the edge is real after 22 trials.
+**Deflated Sharpe:** 0.46 probability the edge is real after 22 trials.
 **2020:** return -8.1%, max DD -15.7%, 68 trades (in-sample).
 **2022:** return -1.1%, max DD -5.5%, 49 trades (in-sample).
 **Market condition that breaks it:** downtrend/low-vol
@@ -54,7 +54,7 @@ Score: OOS Sharpe 2 · Deflated Sharpe 1 · Max DD 5 · Trade count 4 · Edge af
 - 2020: return -8.1%, max drawdown -15.7%.
 - 2022: return -1.1%, max drawdown -5.5%.
 - Fewer than 60% of walk-forward windows were profitable.
-- Deflated Sharpe 0.48 < 0.95 after counting 22 variants tried, so it could be luck.
+- Deflated Sharpe 0.46 < 0.95 after counting 22 variants tried, so it could be luck.
 - Weakest regime: downtrend/low-vol (avg R -0.53).
 
 ## pullback_regime — FAIL (10/25)
@@ -70,19 +70,19 @@ Score: OOS Sharpe 2 · Deflated Sharpe 1 · Max DD 5 · Trade count 4 · Edge af
 
 | | In-sample | Out-of-sample | OOS stress (2× slip, 1 bar late) |
 |---|---|---|---|
-| Total return | -23.1% | -13.3% | -48.4% |
-| Sharpe | -0.44 | -0.38 | -1.71 |
-| Max drawdown | -29.3% | -25.5% | -48.4% |
-| Trades | 911 | 750 | 774 |
+| Total return | -23.6% | -12.6% | -48.9% |
+| Sharpe | -0.45 | -0.35 | -1.73 |
+| Max drawdown | -29.9% | -24.7% | -48.9% |
+| Trades | 913 | 749 | 771 |
 | Win rate | 59% | 58% | 53% |
 | Avg R (after costs) | -0.03 | -0.02 | -0.09 |
-| Profit factor | 0.83 | 0.91 | 0.62 |
+| Profit factor | 0.83 | 0.92 | 0.62 |
 
-**Walk-forward:** 11 windows, Sharpe -0.33, return -20.5%, 27% of windows profitable.
-**Monte Carlo (1,000 resamples of OOS trades):** median drawdown -20.2%, 95th-percentile -34.7%, worst -44.5%.
+**Walk-forward:** 11 windows, Sharpe -0.33, return -20.7%, 27% of windows profitable.
+**Monte Carlo (1,000 resamples of OOS trades):** median drawdown -19.5%, 95th-percentile -34.1%, worst -51.5%.
 **Deflated Sharpe:** 0.09 probability the edge is real after 22 trials.
-**2020:** return -6.2%, max DD -19.3%, 173 trades (in-sample).
-**2022:** return -11.5%, max DD -12.2%, 48 trades (in-sample).
+**2020:** return -7.0%, max DD -19.4%, 172 trades (in-sample).
+**2022:** return -11.6%, max DD -12.2%, 48 trades (in-sample).
 **Market gate (IJR > 200SMA) open:** 55% of in-sample days, 83% of out-of-sample days.
 **Market condition that breaks it:** downtrend/high-vol
 
@@ -92,8 +92,8 @@ Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 2 · Trade count 5 · Edge af
 - Survivorship bias: the universe is today's index members, so delisted losers are missing and results are flattered.
 - Float and market-cap filters aren't applied point in time in the backtest. The live Scout applies them from Robinhood fundamentals.
 - Edge disappears with double slippage + one bar late, so it's too fill-sensitive.
-- 2020: return -6.2%, max drawdown -19.3%.
-- 2022: return -11.5%, max drawdown -12.2%.
+- 2020: return -7.0%, max drawdown -19.4%.
+- 2022: return -11.6%, max drawdown -12.2%.
 - Fewer than 60% of walk-forward windows were profitable.
 - Deflated Sharpe 0.09 < 0.95 after counting 22 variants tried, so it could be luck.
 - Weakest regime: downtrend/high-vol (avg R -0.20).
@@ -111,19 +111,19 @@ Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 2 · Trade count 5 · Edge af
 
 | | In-sample | Out-of-sample | OOS stress (2× slip, 1 bar late) |
 |---|---|---|---|
-| Total return | -25.2% | -14.8% | -56.8% |
-| Sharpe | -0.34 | -0.38 | -2.04 |
-| Max drawdown | -33.5% | -28.6% | -57.5% |
-| Trades | 1402 | 867 | 892 |
-| Win rate | 60% | 59% | 52% |
+| Total return | -24.2% | -15.1% | -55.9% |
+| Sharpe | -0.33 | -0.39 | -1.98 |
+| Max drawdown | -33.4% | -29.1% | -57.0% |
+| Trades | 1405 | 867 | 893 |
+| Win rate | 60% | 58% | 52% |
 | Avg R (after costs) | -0.02 | -0.02 | -0.10 |
-| Profit factor | 0.88 | 0.91 | 0.58 |
+| Profit factor | 0.89 | 0.91 | 0.59 |
 
-**Walk-forward:** 11 windows, Sharpe -0.44, return -31.1%, 36% of windows profitable.
-**Monte Carlo (1,000 resamples of OOS trades):** median drawdown -21.8%, 95th-percentile -35.9%, worst -49.7%.
-**Deflated Sharpe:** 0.09 probability the edge is real after 22 trials.
-**2020:** return -8.6%, max DD -28.4%, 249 trades (in-sample).
-**2022:** return -16.6%, max DD -20.3%, 231 trades (in-sample).
+**Walk-forward:** 11 windows, Sharpe -0.36, return -26.4%, 45% of windows profitable.
+**Monte Carlo (1,000 resamples of OOS trades):** median drawdown -22.0%, 95th-percentile -37.0%, worst -54.3%.
+**Deflated Sharpe:** 0.08 probability the edge is real after 22 trials.
+**2020:** return -9.3%, max DD -28.2%, 248 trades (in-sample).
+**2022:** return -16.6%, max DD -20.3%, 230 trades (in-sample).
 **Market condition that breaks it:** downtrend/high-vol
 
 Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 2 · Trade count 5 · Edge after costs 1 = **10/25**
@@ -132,11 +132,11 @@ Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 2 · Trade count 5 · Edge af
 - Survivorship bias: the universe is today's index members, so delisted losers are missing and results are flattered.
 - Float and market-cap filters aren't applied point in time in the backtest. The live Scout applies them from Robinhood fundamentals.
 - Edge disappears with double slippage + one bar late, so it's too fill-sensitive.
-- 2020: return -8.6%, max drawdown -28.4%.
+- 2020: return -9.3%, max drawdown -28.2%.
 - 2022: return -16.6%, max drawdown -20.3%.
 - Fewer than 60% of walk-forward windows were profitable.
-- Deflated Sharpe 0.09 < 0.95 after counting 22 variants tried, so it could be luck.
-- Weakest regime: downtrend/high-vol (avg R -0.08).
+- Deflated Sharpe 0.08 < 0.95 after counting 22 variants tried, so it could be luck.
+- Weakest regime: downtrend/high-vol (avg R -0.07).
 
 ## volume_breakout — FAIL (9/25)
 
@@ -151,19 +151,19 @@ Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 2 · Trade count 5 · Edge af
 
 | | In-sample | Out-of-sample | OOS stress (2× slip, 1 bar late) |
 |---|---|---|---|
-| Total return | -15.3% | -28.7% | -32.1% |
-| Sharpe | -0.01 | -0.58 | -0.69 |
-| Max drawdown | -51.9% | -33.9% | -41.7% |
-| Trades | 958 | 517 | 528 |
+| Total return | -15.3% | -32.2% | -32.2% |
+| Sharpe | -0.01 | -0.67 | -0.69 |
+| Max drawdown | -51.9% | -35.8% | -41.7% |
+| Trades | 958 | 522 | 529 |
 | Win rate | 45% | 42% | 38% |
-| Avg R (after costs) | -0.01 | -0.06 | -0.08 |
-| Profit factor | 0.95 | 0.84 | 0.83 |
+| Avg R (after costs) | -0.01 | -0.07 | -0.08 |
+| Profit factor | 0.95 | 0.82 | 0.83 |
 
-**Walk-forward:** 11 windows, Sharpe -0.47, return -54.5%, 36% of windows profitable.
-**Monte Carlo (1,000 resamples of OOS trades):** median drawdown -34.4%, 95th-percentile -51.0%, worst -61.0%.
-**Deflated Sharpe:** 0.05 probability the edge is real after 22 trials.
-**2020:** return -20.3%, max DD -31.2%, 185 trades (in-sample).
-**2022:** return -29.5%, max DD -31.8%, 178 trades (in-sample).
+**Walk-forward:** 11 windows, Sharpe -0.48, return -55.0%, 36% of windows profitable.
+**Monte Carlo (1,000 resamples of OOS trades):** median drawdown -36.9%, 95th-percentile -53.9%, worst -65.8%.
+**Deflated Sharpe:** 0.03 probability the edge is real after 22 trials.
+**2020:** return -20.2%, max DD -31.2%, 185 trades (in-sample).
+**2022:** return -29.5%, max DD -31.7%, 178 trades (in-sample).
 **Market condition that breaks it:** downtrend/high-vol
 
 Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 1 · Trade count 5 · Edge after costs 1 = **9/25**
@@ -172,10 +172,10 @@ Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 1 · Trade count 5 · Edge af
 - Survivorship bias: the universe is today's index members, so delisted losers are missing and results are flattered.
 - Float and market-cap filters aren't applied point in time in the backtest. The live Scout applies them from Robinhood fundamentals.
 - Edge disappears with double slippage + one bar late, so it's too fill-sensitive.
-- 2020: return -20.3%, max drawdown -31.2%.
-- 2022: return -29.5%, max drawdown -31.8%.
+- 2020: return -20.2%, max drawdown -31.2%.
+- 2022: return -29.5%, max drawdown -31.7%.
 - Fewer than 60% of walk-forward windows were profitable.
-- Deflated Sharpe 0.05 < 0.95 after counting 22 variants tried, so it could be luck.
+- Deflated Sharpe 0.03 < 0.95 after counting 22 variants tried, so it could be luck.
 - Weakest regime: downtrend/high-vol (avg R -0.27).
 
 ## earnings_drift — FAIL (9/25)
@@ -191,16 +191,16 @@ Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 1 · Trade count 5 · Edge af
 
 | | In-sample | Out-of-sample | OOS stress (2× slip, 1 bar late) |
 |---|---|---|---|
-| Total return | -17.6% | -30.4% | -24.5% |
-| Sharpe | -0.27 | -1.05 | -0.75 |
+| Total return | -17.6% | -29.9% | -24.1% |
+| Sharpe | -0.27 | -1.03 | -0.73 |
 | Max drawdown | -28.5% | -36.1% | -32.9% |
 | Trades | 427 | 285 | 251 |
 | Win rate | 47% | 41% | 43% |
-| Avg R (after costs) | -0.04 | -0.13 | -0.11 |
-| Profit factor | 0.87 | 0.72 | 0.74 |
+| Avg R (after costs) | -0.04 | -0.13 | -0.10 |
+| Profit factor | 0.87 | 0.73 | 0.75 |
 
 **Walk-forward:** 11 windows, Sharpe -0.39, return -23.1%, 36% of windows profitable.
-**Monte Carlo (1,000 resamples of OOS trades):** median drawdown -33.9%, 95th-percentile -47.1%, worst -54.5%.
+**Monte Carlo (1,000 resamples of OOS trades):** median drawdown -33.4%, 95th-percentile -46.7%, worst -54.1%.
 **Deflated Sharpe:** 0.01 probability the edge is real after 22 trials.
 **2020:** return -19.5%, max DD -21.1%, 77 trades (in-sample).
 **2022:** return +5.4%, max DD -9.6%, 80 trades (in-sample).
@@ -215,4 +215,4 @@ Score: OOS Sharpe 1 · Deflated Sharpe 1 · Max DD 1 · Trade count 5 · Edge af
 - 2020: return -19.5%, max drawdown -21.1%.
 - Fewer than 60% of walk-forward windows were profitable.
 - Deflated Sharpe 0.01 < 0.95 after counting 22 variants tried, so it could be luck.
-- Weakest regime: downtrend/high-vol (avg R -0.22).
+- Weakest regime: downtrend/high-vol (avg R -0.20).
