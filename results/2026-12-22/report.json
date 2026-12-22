@@ -1,0 +1,688 @@
+{
+  "meta": {
+    "run_date": "2026-12-22",
+    "synthetic": false,
+    "source": "Yahoo Finance via yfinance (adjusted daily bars)",
+    "start": "2018-01-02",
+    "end": "2026-12-21",
+    "is_start": "2018-12-31",
+    "is_end": "2024-04-10",
+    "oos_start": "2024-04-11",
+    "universe_n": 989,
+    "n_trials": 22,
+    "earnings_n": 989,
+    "insiders": {
+      "quarters": 35,
+      "missing": [
+        "2026q4_form345.zip"
+      ],
+      "tickers": 829,
+      "last_filing": "2026-09-30"
+    },
+    "slippage_bps": 15,
+    "capital": 10000,
+    "risk": 0.01,
+    "max_pct": 0.25,
+    "max_pos": 6,
+    "min_score": 18,
+    "min_trades": 30
+  },
+  "results": [
+    {
+      "name": "insider_cluster",
+      "params": {
+        "min_insiders": 2,
+        "window_days": 10,
+        "min_value": 100000,
+        "max_hold": 10,
+        "stop_atr": 2.0,
+        "exit_low": 10
+      },
+      "rules": "ENTRY: on a Form 4 filing date, >= 2 distinct Directors/Officers have filed open-market buys in the last 10 days totalling >= $100,000 (first crossing) -> buy-limit next open at <= signal close +1%. STOP: entry - 2.0 x ATR(14). EXIT: close below 10-day low (next open) or after 10 sessions.",
+      "thesis": "Several officers/directors buying their own stock on the open market within days signals undervaluation; thinly covered small caps price it in slowly.",
+      "other_side": "Sellers without the insiders' information; analysts slow to notice.",
+      "is": {
+        "start": "2018-12-31",
+        "end": "2024-04-10",
+        "total_return": -0.039960897844276144,
+        "sharpe": -0.050306332063501644,
+        "max_dd": -0.16443318029621046,
+        "n": 265,
+        "win_rate": 0.4226415094339623,
+        "avg_R": -0.011416040299451419,
+        "expectancy_pct": -0.00011437744787752743,
+        "profit_factor": 0.9350938992468879,
+        "avg_hold": 5.935849056603773
+      },
+      "oos": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": 0.06093980604951388,
+        "sharpe": 0.3637185953915325,
+        "max_dd": -0.07098643499604862,
+        "n": 135,
+        "win_rate": 0.45185185185185184,
+        "avg_R": 0.05242619743743767,
+        "expectancy_pct": 0.0004735236078443193,
+        "profit_factor": 1.1941866942506976,
+        "avg_hold": 6.9037037037037035
+      },
+      "stress": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": 0.003169138502365998,
+        "sharpe": 0.05036077182600925,
+        "max_dd": -0.134927096831863,
+        "n": 135,
+        "win_rate": 0.34074074074074073,
+        "avg_R": 0.013601749082173095,
+        "expectancy_pct": 0.00011005555769622525,
+        "profit_factor": 1.0340477617819548,
+        "avg_hold": 6.2444444444444445
+      },
+      "deflated_sharpe": 0.4767240986374544,
+      "n_trials": 22,
+      "monte_carlo": {
+        "p50": -0.05847198592998659,
+        "p95": -0.11322824772321083,
+        "worst": -0.162090484250629
+      },
+      "walk_forward": {
+        "folds": 11,
+        "sharpe": 0.06634751737469838,
+        "total_return": 0.011881806421713215,
+        "pct_positive_folds": 0.36363636363636365
+      },
+      "regimes_years": {
+        "2020": {
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": -0.08139400125672946,
+          "sharpe": -0.580251528206013,
+          "max_dd": -0.15713315314020104,
+          "n": 68,
+          "win_rate": 0.4264705882352941,
+          "avg_R": -0.10829202061292542,
+          "expectancy_pct": -0.0010843691580208906,
+          "profit_factor": 0.6638976290145355,
+          "avg_hold": 3.823529411764706
+        },
+        "2022": {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": -0.0111121721653058,
+          "sharpe": -0.1317607510269265,
+          "max_dd": -0.05528895498307296,
+          "n": 49,
+          "win_rate": 0.3673469387755102,
+          "avg_R": -0.01984232145110344,
+          "expectancy_pct": -0.00018637914829105332,
+          "profit_factor": 0.9214897458110818,
+          "avg_hold": 6.918367346938775
+        }
+      },
+      "regime_table": {
+        "downtrend/high-vol": {
+          "avg_R": -0.03701673769587026,
+          "trades": 26
+        },
+        "downtrend/low-vol": {
+          "avg_R": -0.525663169463885,
+          "trades": 5
+        },
+        "uptrend/high-vol": {
+          "avg_R": 0.04003249521093822,
+          "trades": 52
+        },
+        "uptrend/low-vol": {
+          "avg_R": 0.1651268832787952,
+          "trades": 52
+        }
+      },
+      "breaks_in": "downtrend/low-vol",
+      "score": {
+        "oos_sharpe": 2,
+        "deflated_sharpe": 1,
+        "max_drawdown": 5,
+        "trade_count": 4,
+        "edge_after_costs": 2,
+        "total": 14
+      },
+      "passed": false,
+      "why_fail": [
+        "Survivorship bias: the universe is today's index members, so delisted losers are missing and results are flattered.",
+        "Float and market-cap filters aren't applied point in time in the backtest. The live Scout applies them from Robinhood fundamentals.",
+        "Edge more than halves with worse fills/timing.",
+        "2020: return -8.1%, max drawdown -15.7%.",
+        "2022: return -1.1%, max drawdown -5.5%.",
+        "Fewer than 60% of walk-forward windows were profitable.",
+        "Deflated Sharpe 0.48 < 0.95 after counting 22 variants tried, so it could be luck.",
+        "Weakest regime: downtrend/low-vol (avg R -0.53)."
+      ]
+    },
+    {
+      "name": "pullback_regime",
+      "params": {
+        "rsi_max": 5,
+        "max_hold": 10,
+        "stop_atr": 2.5
+      },
+      "rules": "ENTRY: IJR close > IJR 200SMA and close > 200SMA and RSI(2) < 5 -> buy-limit next open at <= signal close. STOP: entry - 2.5 x ATR(14). EXIT: close > 5SMA (next open) or after 10 sessions.",
+      "thesis": "Same 2-day selloff reversion in uptrending stocks, but only while the small-cap market (IJR) is above its 200-day SMA; dips in a falling market keep falling.",
+      "other_side": "Panic sellers and stop-loss cascades in an otherwise healthy market.",
+      "is": {
+        "start": "2018-12-31",
+        "end": "2024-04-10",
+        "total_return": -0.26553632602494703,
+        "sharpe": -0.5253712716594264,
+        "max_dd": -0.30814181137517227,
+        "n": 911,
+        "win_rate": 0.5850713501646543,
+        "avg_R": -0.036217488565701776,
+        "expectancy_pct": -0.00032823630942444514,
+        "profit_factor": 0.8065804885680921,
+        "avg_hold": 3.79582875960483
+      },
+      "oos": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": -0.13224053984476614,
+        "sharpe": -0.37365633312973856,
+        "max_dd": -0.24839485867665667,
+        "n": 743,
+        "win_rate": 0.5841184387617766,
+        "avg_R": -0.015550179511915868,
+        "expectancy_pct": -0.00014342847838316156,
+        "profit_factor": 0.9178824820201326,
+        "avg_hold": 3.915208613728129
+      },
+      "stress": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": -0.48321554921818133,
+        "sharpe": -1.6924114881562964,
+        "max_dd": -0.48321554921818133,
+        "n": 771,
+        "win_rate": 0.5330739299610895,
+        "avg_R": -0.08624289097859368,
+        "expectancy_pct": -0.0007955653995163426,
+        "profit_factor": 0.631981910710844,
+        "avg_hold": 3.675745784695201
+      },
+      "deflated_sharpe": 0.10404828402769495,
+      "n_trials": 22,
+      "monte_carlo": {
+        "p50": -0.18907356502970324,
+        "p95": -0.33032066396846554,
+        "worst": -0.4312785487695562
+      },
+      "walk_forward": {
+        "folds": 11,
+        "sharpe": -0.3776655352052356,
+        "total_return": -0.22606537077211553,
+        "pct_positive_folds": 0.2727272727272727
+      },
+      "regimes_years": {
+        "2020": {
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": -0.0855996561444562,
+          "sharpe": -0.7691836489277504,
+          "max_dd": -0.21214005035073435,
+          "n": 172,
+          "win_rate": 0.5930232558139535,
+          "avg_R": -0.02759474262212316,
+          "expectancy_pct": -0.0002577240962910392,
+          "profit_factor": 0.8419163146450184,
+          "avg_hold": 3.6627906976744184
+        },
+        "2022": {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": -0.11128905146066714,
+          "sharpe": -1.990307994416806,
+          "max_dd": -0.12328239795640317,
+          "n": 50,
+          "win_rate": 0.44,
+          "avg_R": -0.24652138611905536,
+          "expectancy_pct": -0.002307382622847068,
+          "profit_factor": 0.3615804097954126,
+          "avg_hold": 3.7
+        }
+      },
+      "regime_table": {
+        "downtrend/high-vol": {
+          "avg_R": -0.2020405395606413,
+          "trades": 17
+        },
+        "downtrend/low-vol": {
+          "avg_R": 0.014997016696816967,
+          "trades": 13
+        },
+        "uptrend/high-vol": {
+          "avg_R": 0.028536597476862584,
+          "trades": 282
+        },
+        "uptrend/low-vol": {
+          "avg_R": -0.03796142902634909,
+          "trades": 431
+        }
+      },
+      "breaks_in": "downtrend/high-vol",
+      "score": {
+        "oos_sharpe": 1,
+        "deflated_sharpe": 1,
+        "max_drawdown": 2,
+        "trade_count": 5,
+        "edge_after_costs": 1,
+        "total": 10
+      },
+      "passed": false,
+      "gate": {
+        "market": "IJR",
+        "open_pct_is": 0.5519578313253012,
+        "open_pct_oos": 0.8242245199409158
+      },
+      "why_fail": [
+        "Survivorship bias: the universe is today's index members, so delisted losers are missing and results are flattered.",
+        "Float and market-cap filters aren't applied point in time in the backtest. The live Scout applies them from Robinhood fundamentals.",
+        "Edge disappears with double slippage + one bar late, so it's too fill-sensitive.",
+        "2020: return -8.6%, max drawdown -21.2%.",
+        "2022: return -11.1%, max drawdown -12.3%.",
+        "Fewer than 60% of walk-forward windows were profitable.",
+        "Deflated Sharpe 0.10 < 0.95 after counting 22 variants tried, so it could be luck.",
+        "Weakest regime: downtrend/high-vol (avg R -0.20)."
+      ]
+    },
+    {
+      "name": "volume_breakout",
+      "params": {
+        "lookback": 20,
+        "vol_mult": 1.5,
+        "max_hold": 10,
+        "stop_atr": 2.0,
+        "exit_low": 10
+      },
+      "rules": "ENTRY: close > prior 20-day high, volume >= 1.5x 50-day avg, close > 200SMA, 50SMA > 200SMA -> buy-limit next open at <= signal close +1%. STOP: entry - 2.0 x ATR(14). EXIT: close below 10-day low (next open) or after 10 sessions.",
+      "thesis": "New highs on 1.5x+ volume in an uptrend signal fresh demand.",
+      "other_side": "Holders selling at 'resistance' and short-term faders.",
+      "is": {
+        "start": "2018-12-31",
+        "end": "2024-04-10",
+        "total_return": -0.15939452547325517,
+        "sharpe": -0.011167661438826578,
+        "max_dd": -0.5043676473631682,
+        "n": 962,
+        "win_rate": 0.4501039501039501,
+        "avg_R": -0.01067437227928599,
+        "expectancy_pct": -5.4697276140028725e-05,
+        "profit_factor": 0.9455941489440324,
+        "avg_hold": 7.701663201663202
+      },
+      "oos": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": -0.3491920870536829,
+        "sharpe": -0.7518079999791081,
+        "max_dd": -0.37288599564198965,
+        "n": 518,
+        "win_rate": 0.42084942084942084,
+        "avg_R": -0.0763898290617074,
+        "expectancy_pct": -0.0006629190719735729,
+        "profit_factor": 0.8187462234510167,
+        "avg_hold": 7.600386100386101
+      },
+      "stress": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": -0.35188048235384006,
+        "sharpe": -0.7739751389443048,
+        "max_dd": -0.43670768023391604,
+        "n": 530,
+        "win_rate": 0.38301886792452833,
+        "avg_R": -0.09223121135520829,
+        "expectancy_pct": -0.000719227539595095,
+        "profit_factor": 0.817817644194995,
+        "avg_hold": 7.381132075471698
+      },
+      "deflated_sharpe": 0.03126082394025433,
+      "n_trials": 22,
+      "monte_carlo": {
+        "p50": -0.3660976247954765,
+        "p95": -0.5267350153177449,
+        "worst": -0.6566973794684464
+      },
+      "walk_forward": {
+        "folds": 11,
+        "sharpe": -0.46199399319595363,
+        "total_return": -0.5422956643052934,
+        "pct_positive_folds": 0.2727272727272727
+      },
+      "regimes_years": {
+        "2020": {
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": -0.20246470260888216,
+          "sharpe": -1.07395633667063,
+          "max_dd": -0.31228973915154135,
+          "n": 185,
+          "win_rate": 0.41621621621621624,
+          "avg_R": -0.0858287301997066,
+          "expectancy_pct": -0.0007843080002252252,
+          "profit_factor": 0.7746180768211411,
+          "avg_hold": 7.140540540540541
+        },
+        "2022": {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": -0.3091792898072677,
+          "sharpe": -1.9192124998203752,
+          "max_dd": -0.3292146130221346,
+          "n": 178,
+          "win_rate": 0.38202247191011235,
+          "avg_R": -0.2200119271258164,
+          "expectancy_pct": -0.0020474082944659,
+          "profit_factor": 0.5415600456223173,
+          "avg_hold": 7.230337078651686
+        }
+      },
+      "regime_table": {
+        "downtrend/high-vol": {
+          "avg_R": -0.2492493609823981,
+          "trades": 75
+        },
+        "downtrend/low-vol": {
+          "avg_R": 0.19021254236428414,
+          "trades": 15
+        },
+        "uptrend/high-vol": {
+          "avg_R": -0.02444105727722973,
+          "trades": 182
+        },
+        "uptrend/low-vol": {
+          "avg_R": -0.07837863858249194,
+          "trades": 246
+        }
+      },
+      "breaks_in": "downtrend/high-vol",
+      "score": {
+        "oos_sharpe": 1,
+        "deflated_sharpe": 1,
+        "max_drawdown": 1,
+        "trade_count": 5,
+        "edge_after_costs": 1,
+        "total": 9
+      },
+      "passed": false,
+      "why_fail": [
+        "Survivorship bias: the universe is today's index members, so delisted losers are missing and results are flattered.",
+        "Float and market-cap filters aren't applied point in time in the backtest. The live Scout applies them from Robinhood fundamentals.",
+        "Edge disappears with double slippage + one bar late, so it's too fill-sensitive.",
+        "2020: return -20.2%, max drawdown -31.2%.",
+        "2022: return -30.9%, max drawdown -32.9%.",
+        "Fewer than 60% of walk-forward windows were profitable.",
+        "Deflated Sharpe 0.03 < 0.95 after counting 22 variants tried, so it could be luck.",
+        "Weakest regime: downtrend/high-vol (avg R -0.25)."
+      ]
+    },
+    {
+      "name": "pullback_reversion",
+      "params": {
+        "rsi_max": 5,
+        "max_hold": 5,
+        "stop_atr": 2.5
+      },
+      "rules": "ENTRY: close > 200SMA and RSI(2) < 5 -> buy-limit next open at <= signal close. STOP: entry - 2.5 x ATR(14). EXIT: close > 5SMA (next open) or after 5 sessions.",
+      "thesis": "Sharp 2-day selloffs in healthy uptrends are forced/emotional selling that reverts within days.",
+      "other_side": "Panic sellers and stop-loss cascades.",
+      "is": {
+        "start": "2018-12-31",
+        "end": "2024-04-10",
+        "total_return": -0.2893504151299795,
+        "sharpe": -0.4289898796443457,
+        "max_dd": -0.3479653632618397,
+        "n": 1522,
+        "win_rate": 0.5801576872536137,
+        "avg_R": -0.020225081493911178,
+        "expectancy_pct": -0.00019861369573390312,
+        "profit_factor": 0.8771417659713547,
+        "avg_hold": 3.342312746386334
+      },
+      "oos": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": -0.27934809948550543,
+        "sharpe": -0.8356730033952009,
+        "max_dd": -0.37971297271877724,
+        "n": 952,
+        "win_rate": 0.5619747899159664,
+        "avg_R": -0.030361110172397107,
+        "expectancy_pct": -0.0003080678603879466,
+        "profit_factor": 0.8399697270138363,
+        "avg_hold": 3.4201680672268906
+      },
+      "stress": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": -0.5682501013371595,
+        "sharpe": -2.040630255058938,
+        "max_dd": -0.5778510021280063,
+        "n": 991,
+        "win_rate": 0.5166498486377397,
+        "avg_R": -0.08995888274140146,
+        "expectancy_pct": -0.0007979255582266114,
+        "profit_factor": 0.6062446347270101,
+        "avg_hold": 3.208879919273461
+      },
+      "deflated_sharpe": 0.021241855450982335,
+      "n_trials": 22,
+      "monte_carlo": {
+        "p50": -0.30032944204578166,
+        "p95": -0.43259798278204337,
+        "worst": -0.5510765519132004
+      },
+      "walk_forward": {
+        "folds": 11,
+        "sharpe": -0.40183319511055193,
+        "total_return": -0.2887674522256025,
+        "pct_positive_folds": 0.36363636363636365
+      },
+      "regimes_years": {
+        "2020": {
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": -0.10313788307311955,
+          "sharpe": -0.6188361952845369,
+          "max_dd": -0.29658228663416397,
+          "n": 265,
+          "win_rate": 0.6075471698113207,
+          "avg_R": -0.020686375395599085,
+          "expectancy_pct": -0.00022090421781262063,
+          "profit_factor": 0.8599096812580466,
+          "avg_hold": 3.116981132075472
+        },
+        "2022": {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": -0.17419515299496247,
+          "sharpe": -1.4534018880043567,
+          "max_dd": -0.21315300684695315,
+          "n": 245,
+          "win_rate": 0.5142857142857142,
+          "avg_R": -0.08157139357175322,
+          "expectancy_pct": -0.0007802712039531079,
+          "profit_factor": 0.6512165323647379,
+          "avg_hold": 3.3918367346938774
+        }
+      },
+      "regime_table": {
+        "downtrend/high-vol": {
+          "avg_R": -0.08041718938291585,
+          "trades": 106
+        },
+        "downtrend/low-vol": {
+          "avg_R": -0.035756753265154304,
+          "trades": 41
+        },
+        "uptrend/high-vol": {
+          "avg_R": 0.010128228102826006,
+          "trades": 311
+        },
+        "uptrend/low-vol": {
+          "avg_R": -0.04466276693449499,
+          "trades": 494
+        }
+      },
+      "breaks_in": "downtrend/high-vol",
+      "score": {
+        "oos_sharpe": 1,
+        "deflated_sharpe": 1,
+        "max_drawdown": 1,
+        "trade_count": 5,
+        "edge_after_costs": 1,
+        "total": 9
+      },
+      "passed": false,
+      "why_fail": [
+        "Survivorship bias: the universe is today's index members, so delisted losers are missing and results are flattered.",
+        "Float and market-cap filters aren't applied point in time in the backtest. The live Scout applies them from Robinhood fundamentals.",
+        "Edge disappears with double slippage + one bar late, so it's too fill-sensitive.",
+        "2020: return -10.3%, max drawdown -29.7%.",
+        "2022: return -17.4%, max drawdown -21.3%.",
+        "Fewer than 60% of walk-forward windows were profitable.",
+        "Deflated Sharpe 0.02 < 0.95 after counting 22 variants tried, so it could be luck.",
+        "Weakest regime: downtrend/high-vol (avg R -0.08)."
+      ]
+    },
+    {
+      "name": "earnings_drift",
+      "params": {
+        "gap_min": 0.03,
+        "vol_mult": 2.0,
+        "max_hold": 10,
+        "stop_atr": 2.0,
+        "exit_low": 10
+      },
+      "rules": "ENTRY: on the earnings reaction day, gap up >= 3%, close > open, volume >= 2.0x 50-day avg -> buy-limit next open at <= signal close +1%. STOP: entry - 2.0 x ATR(14). EXIT: close below 10-day low (next open) or after 10 sessions.",
+      "thesis": "Strong post-earnings gaps that hold on heavy volume keep drifting as the market under-reacts.",
+      "other_side": "Slow-to-update holders and analysts; sellers taking quick profits.",
+      "is": {
+        "start": "2018-12-31",
+        "end": "2024-04-10",
+        "total_return": -0.17110921556878878,
+        "sharpe": -0.254921306327537,
+        "max_dd": -0.28521648228551766,
+        "n": 426,
+        "win_rate": 0.4671361502347418,
+        "avg_R": -0.04007191242026153,
+        "expectancy_pct": -0.0003793572882143222,
+        "profit_factor": 0.8747173790703962,
+        "avg_hold": 8.03755868544601
+      },
+      "oos": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": -0.300074375708102,
+        "sharpe": -1.0337482810416314,
+        "max_dd": -0.36715768930676174,
+        "n": 285,
+        "win_rate": 0.41403508771929826,
+        "avg_R": -0.12581096292530627,
+        "expectancy_pct": -0.001185993564816021,
+        "profit_factor": 0.7281520071413481,
+        "avg_hold": 7.757894736842105
+      },
+      "stress": {
+        "start": "2024-04-11",
+        "end": "2026-12-21",
+        "total_return": -0.24161903961893838,
+        "sharpe": -0.7301699618654154,
+        "max_dd": -0.3360428857662604,
+        "n": 251,
+        "win_rate": 0.42231075697211157,
+        "avg_R": -0.10480288822352196,
+        "expectancy_pct": -0.0010133968887892772,
+        "profit_factor": 0.7454590404818378,
+        "avg_hold": 7.848605577689243
+      },
+      "deflated_sharpe": 0.010151516784187258,
+      "n_trials": 22,
+      "monte_carlo": {
+        "p50": -0.3347172915216093,
+        "p95": -0.4691367544256943,
+        "worst": -0.5480679112825046
+      },
+      "walk_forward": {
+        "folds": 11,
+        "sharpe": -0.4031884395763625,
+        "total_return": -0.23484447478158654,
+        "pct_positive_folds": 0.36363636363636365
+      },
+      "regimes_years": {
+        "2020": {
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "total_return": -0.1948267724926237,
+          "sharpe": -2.0587950238997714,
+          "max_dd": -0.21079044042692974,
+          "n": 77,
+          "win_rate": 0.37662337662337664,
+          "avg_R": -0.26166615699229534,
+          "expectancy_pct": -0.0026223707304123376,
+          "profit_factor": 0.452679017519012,
+          "avg_hold": 7.0
+        },
+        "2022": {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "total_return": 0.05444744742403573,
+          "sharpe": 0.4550123538947542,
+          "max_dd": -0.09591981382641468,
+          "n": 80,
+          "win_rate": 0.525,
+          "avg_R": 0.0782577878825862,
+          "expectancy_pct": 0.0007724294301488316,
+          "profit_factor": 1.1916780442408526,
+          "avg_hold": 8.45
+        }
+      },
+      "regime_table": {
+        "downtrend/high-vol": {
+          "avg_R": -0.18611615883161212,
+          "trades": 48
+        },
+        "downtrend/low-vol": {
+          "avg_R": 0.1327123064355938,
+          "trades": 11
+        },
+        "uptrend/high-vol": {
+          "avg_R": -0.12651714341666673,
+          "trades": 102
+        },
+        "uptrend/low-vol": {
+          "avg_R": -0.12481964154908412,
+          "trades": 124
+        }
+      },
+      "breaks_in": "downtrend/high-vol",
+      "score": {
+        "oos_sharpe": 1,
+        "deflated_sharpe": 1,
+        "max_drawdown": 1,
+        "trade_count": 5,
+        "edge_after_costs": 1,
+        "total": 9
+      },
+      "passed": false,
+      "why_fail": [
+        "Survivorship bias: the universe is today's index members, so delisted losers are missing and results are flattered.",
+        "Float and market-cap filters aren't applied point in time in the backtest. The live Scout applies them from Robinhood fundamentals.",
+        "Edge disappears with double slippage + one bar late, so it's too fill-sensitive.",
+        "2020: return -19.5%, max drawdown -21.1%.",
+        "Fewer than 60% of walk-forward windows were profitable.",
+        "Deflated Sharpe 0.01 < 0.95 after counting 22 variants tried, so it could be luck.",
+        "Weakest regime: downtrend/high-vol (avg R -0.19)."
+      ]
+    }
+  ]
+}
